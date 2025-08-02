@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<mapper namespace="com.fantasticpark.springboot.admin.resources.IAdminResourceService">
+	<select id="getResourceTotalCount" resultType="int" 
+		parameterType="com.fantasticpark.springboot.admin.resources.AdminResourceDTO">
+			SELECT COUNT(*) FROM resources
+	</select>
+	
+	<select id="adminResourceList" resultType="com.fantasticpark.springboot.admin.resources.AdminResourceDTO"
+		parameterType="com.fantasticpark.springboot.admin.resources.AdminResourceDTO">
+			SELECT * FROM resources LIMIT #{start}, #{pageSize}
+	</select>
+	
+	<insert id="insertLectureWithoutFile" parameterType="com.fantasticpark.springboot.admin.resources.AdminResourceDTO">
+			INSERT INTO resources (resource_code, category, resource_description, resource_name, resource_enable)
+			VALUES ( CONCAT( #{_resource_code}, nextval('test_sequence') )  , #{_category}, #{_resource_description}, #{_resource_name}, #{_resource_enable})
+	</insert>
+	
+</mapper>
